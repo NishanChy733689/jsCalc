@@ -22,15 +22,51 @@
     ></script>
 
     <style>
+      :root {
+        --primary-dark: #36454f;
+        --secondary-dark: #0a0a0a;
+        --primary-gray: #bbbbbb;
+        --main-bg: #282828;
+      }
       .row {
         margin-bottom: 3vh !important;
       }
-      a {
-        border-radius: 200px !important;
+      .bg-primary {
+        background: var(--primary-dark) !important;
+      }
+      .bg-dark {
+        background: var(--secondary-dark) !important;
+      }
+      .btn-primary,
+      .bg-light {
+        background-color: var(--primary-gray) !important;
+        color: var(--secondary-dark);
+      }
+      .btn {
+        color: var(--secondary-dark) !important;
+        width: 4rem !important;
+        border: none !important;
+        border-radius: 3px;
+        background: var(--primary-gray);
+        box-shadow: 1px 1px 2px #9a9a9a, -3px -3px 6px #6f6f6f;
+      }
+      .btn:hover {
+        border-radius: 8px;
+        background: #bbbbbb;
+        box-shadow: inset 6px 6px 11px #7b7b7b, inset -6px -6px 11px #6d6d6d;
+      }
+
+      .bg {
+        background-color: var(--main-bg) !important;
+      }
+
+      button {
+        border-radius: 5px !important;
+        border: none !important;
       }
     </style>
   </head>
-  <body>
+  <body class="bg">
     <nav class="navbar navbar-expand-sm navbar-light bg-primary">
       <div class="container-fluid">
         <a class="navbar-brand" href="#">primary</a>
@@ -58,41 +94,86 @@
         margin-top: 8rem !important;
         padding: 3vh !important;
         width: 350px !important;
+        box-shadow: 1px 1px 2px #3a3a3a, -3px -3px 6px #333333;
       "
     >
       <div class="row">
-        <h1 class="display-1 bg-light rounded" id="res">...</h1>
+        <h1
+          class="display-1 bg-light rounded"
+          id="res"
+          style="min-height: 10vh !important"
+        ></h1>
       </div>
       <div class="row">
-        <div class="col-3"><a class="btn btn-primary btn-lg">CE</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">C</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">.</a></div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">CE</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">C</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">.</button>
+        </div>
 
-        <div class="col-3"><a class="btn btn-primary btn-lg">%</a></div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">%</button>
+        </div>
       </div>
       <div class="row">
-        <div class="col-3"><a class="btn btn-primary btn-lg">1</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">2</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">3</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">+</a></div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">1</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">2</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">3</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">+</button>
+        </div>
       </div>
       <div class="row">
-        <div class="col-3"><a class="btn btn-primary btn-lg">4</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">5</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">6</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">-</a></div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">4</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">5</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">6</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">-</button>
+        </div>
       </div>
       <div class="row">
-        <div class="col-3"><a class="btn btn-primary btn-lg">7</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">8</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">9</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">*</a></div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">7</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">8</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">9</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">*</button>
+        </div>
       </div>
       <div class="row">
-        <div class="col-3"><a class="btn btn-primary btn-lg">0</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">00</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">/</a></div>
-        <div class="col-3"><a class="btn btn-primary btn-lg">=</a></div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">0</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">00</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">/</button>
+        </div>
+        <div class="col-3">
+          <button class="btn btn-primary btn-lg">=</button>
+        </div>
       </div>
     </div>
   </body>
