@@ -55,7 +55,7 @@
         background: #bbbbbb;
         box-shadow: inset 6px 6px 11px #7b7b7b, inset -6px -6px 11px #6d6d6d;
       }
-
+     
       .bg {
         background-color: var(--main-bg) !important;
       }
@@ -176,5 +176,42 @@
         </div>
       </div>
     </div>
+
+    <script>
+      const res = document.getElementById("res");
+      let expression = "";
+      let del = false;
+      // Handle button clicks
+      document.querySelectorAll(".btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          let value = btn.innerText;
+
+          if (del && ["+", "-", "*", "/"].includes(value)) {
+            del = false;
+          }
+
+          if (value === "CE" || del == true) {
+            del = false;
+            expression = "";
+            res.innerText = "";
+          } else if (value === "C") {
+            expression = expression.slice(0, -1);
+            res.innerText = expression;
+          } else if (value === "=") {
+            try {
+              expression = eval(expression).toString();
+              res.innerText = expression;
+              del = true;
+            } catch {
+              res.innerText = "Error";
+              expression = "";
+            }
+          } else {
+            expression += value;
+            res.innerText = expression;
+          }
+        });
+      });
+    </script>
   </body>
 </html>
